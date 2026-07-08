@@ -1,0 +1,20 @@
+# env
+.env
+backend/.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# logs
+*.log
+
+# os/editor
+.DS_Store
+.idea/
+.vscode/
+
+# docker
+*.tar
