@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: eka-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: knowledge_assistant
+      POSTGRES_USER: eka_user
+      POSTGRES_PASSWORD: eka_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - eka_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eka_user -d knowledge_assistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  eka_postgres_data:
